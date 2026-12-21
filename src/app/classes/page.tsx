@@ -1,5 +1,7 @@
 import { getLiveTermsWithClasses } from "@/lib/prisma/term";
 
+export const dynamic = "force-dynamic";
+
 const formatDate = (date: string) => {
   const parsedDate = new Date(`${date}T00:00:00`);
   return parsedDate.toLocaleDateString("en-US", {

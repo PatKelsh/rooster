@@ -6,6 +6,27 @@ on:
   pull_request:
     branches: [main]
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+        - name: Checkout code
+          uses: actions/checkout@v2
+        - name: Set up pnpm
+          uses: pnpm/action-setup@v5
+          with:
+            version: 10.x
+        - name: Install dependencies
+          run: pnpm install
+        - name: Build production app and type-check
+          env:
+            DATABASE_URL: postgresql://build:build@localhost:5432/rooster_build
+            BETTER_AUTH_URL: http://localhost:3000
+            BETTER_AUTH_SECRET: build-only-placeholder-secret
+            STRIPE_SECRET_KEY: sk_test_build_placeholder
+          run: |
+            pnpm exec prisma generate
+            pnpm build
+            pnpm exec tsc --noEmit
   test:
     runs-on: ubuntu-latest
     strategy:

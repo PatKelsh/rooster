@@ -17,7 +17,7 @@ const daysOfTheWeek = [
   "Saturday"
 ];
 
-interface SessionClassProps {
+export interface SessionClassProps {
   classId: string;
   className: string;
   price: number;

@@ -4,7 +4,7 @@ import { Dispatch, SetStateAction, SubmitEvent, useEffect, useState } from "reac
 import { Add } from '@mui/icons-material';
 import ModalComponent from "@/components/.ui/Modal";
 import Button from "@/components/.ui/Button";
-import SessionClassForm from "../forms/sessionClass";
+import SessionClassForm, { type SessionClassProps } from "../forms/sessionClass";
 
 interface AddSessionClassModalProps {
   setIsLoading: Dispatch<SetStateAction<boolean>>;
@@ -19,13 +19,14 @@ const AddSessionClassModal = ({
 }: AddSessionClassModalProps) => {
   const [classOptions, setClassOptions] = useState<{ id: string; name: string }[]>([]);
   const [closeOnAction, setCloseOnAction] = useState(false);
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<SessionClassProps>({
     classId: "",
     className: "",
     price: 0,
     capacity: 0,
     termSpecificDescription: "",
     classInstances: [{
+      instanceId: "",
       daysOfTheWeek: [] as string[],
       startTime: "",
       endTime: "",
@@ -79,7 +80,7 @@ const AddSessionClassModal = ({
     e.preventDefault();
     setFormData(prev => prev ? {
       ...prev,
-      classInstances: [...prev.classInstances, { daysOfTheWeek: [], startTime: "", endTime: "" }]
+      classInstances: [...prev.classInstances, { instanceId: "", daysOfTheWeek: [], startTime: "", endTime: "" }]
     } : prev);
   };
 

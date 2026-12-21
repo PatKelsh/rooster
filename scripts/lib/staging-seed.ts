@@ -1,7 +1,15 @@
 import type { Prisma, PrismaClient } from '../../generated/prisma/client';
 import type { StagingFixtures } from './staging-fixtures';
 
-export function stagingSeedSettings(env: NodeJS.ProcessEnv, args: string[]) {
+interface StagingSeedEnvironment {
+  APP_ENV?: string;
+  DATABASE_URL?: string;
+  NODE_ENV?: string;
+  STAGING_DATABASE_URL?: string;
+  STAGING_SEED_PASSWORD?: string;
+}
+
+export function stagingSeedSettings(env: StagingSeedEnvironment, args: string[]) {
   if (args.length !== 2 || args[0] !== '--confirm-database' || !args[1]) {
     throw new Error('Usage: pnpm db:seed:staging --confirm-database <exact-database-name>');
   }
